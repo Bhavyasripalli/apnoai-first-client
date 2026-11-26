@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crumb & Bloom — fresh bakes, made with care. Explore artisan breads, cakes and sweet treats.">
+  <meta name="theme-color" content="#fff8ef">
+  <title>Crumb & Bloom | Fresh Bakes, Made with Care</title>
+  <style>
+    :root {
+      --brand: #c96f45;
+      --brand-dark: #8f472b;
+      --cream: #fff8ef;
+      --paper: #fffdf9;
+      --ink: #30231d;
+      --muted: #79675d;
+      --line: #eaded3;
+      --shadow: 0 18px 50px rgba(74, 42, 24, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper); color: var(--ink); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .container { width: min(1120px, 92%); margin-inline: auto; }
+    .top-note { background: var(--brand-dark); color: #fff; text-align: center; padding: 8px 12px; font-size: .82rem; letter-spacing: .04em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,253,249,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-family: Georgia, serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -.04em; }
+    .logo span { color: var(--brand); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: .92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--brand-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn, .menu-btn { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 50px; padding: 10px 13px; cursor: pointer; font: inherit; }
+    .menu-btn { display: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 13px 22px; background: var(--brand); color: white; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); background: var(--brand-dark); }
+    .btn.secondary { background: transparent; color: var(--brand-dark); border: 1px solid var(--brand); }
+    .hero { background: var(--cream); padding: 66px 0 72px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 52px; }
+    .eyebrow { text-transform: uppercase; color: var(--brand-dark); letter-spacing: .16em; font-weight: 800; font-size: .76rem; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.12; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.25rem); letter-spacing: -.055em; margin: 16px 0 20px; }
+    h1 em { color: var(--brand); font-weight: 500; }
+    .hero p { max-width: 520px; color: var(--muted); font-size: 1.08rem; margin-bottom: 28px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-image-wrap { position: relative; }
+    .hero-image { height: 480px; border-radius: 48% 48% 24px 24px; box-shadow: var(--shadow); }
+    .floating-note { position: absolute; left: -22px; bottom: 24px; background: white; padding: 17px 21px; border-radius: 16px; box-shadow: var(--shadow); max-width: 210px; font-size: .9rem; }
+    .floating-note strong { display: block; color: var(--brand-dark); font-family: Georgia, serif; font-size: 1.1rem; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .section-head h2 { font-size: clamp(2.1rem, 4vw, 3.25rem); margin: 12px 0; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature { padding: 28px; background: var(--cream); border: 1px solid var(--line); border-radius: 20px; }
+    .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; background: #f3dfd1; border-radius: 14px; font-size: 1.4rem; margin-bottom: 18px; }
+    .feature h3 { font-size: 1.35rem; margin: 0 0 10px; }
+    .feature p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .menu-section { background: #fbf1e7; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .product { overflow: hidden; background: var(--paper); border-radius: 20px; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s; }
+    .product:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .product img { height: 225px; }
+    .product-content { padding: 22px; }
+    .product-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .product h3 { font-size: 1.35rem; margin: 0; }
+    .price { color: var(--brand-dark); font-weight: 800; white-space: nowrap; }
+    .product p { color: var(--muted); font-size: .93rem; margin: 12px 0 0; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+    .about-image { height: 420px; border-radius: 24px; }
+    .about-copy h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); margin: 12px 0 18px; letter-spacing: -.04em; }
+    .about-copy p { color: var(--muted); }
+    .ticks { display: grid; gap: 10px; margin: 24px 0; }
+    .ticks span::before { content: "✓"; color: var(--brand); font-weight: 900; margin-right: 10px; }
+    .gallery { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 190px 190px; gap: 14px; }
+    .gallery img { height: 100%; border-radius: 18px; }
+    .gallery img:first-child { grid-row: span 2; }
+    .gallery img:last-child { grid-column: span 2; }
+    .visit { background: var(--brand-dark); color: #fff8ef; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .visit h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin: 12px 0 18px; }
+    .visit p { color: #ead5c8; }
+    .contact-list { display: grid; gap: 12px; margin: 25px 0; }
+    .contact-list a, .contact-list span { color: #fff8ef; }
+    .contact-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); padding: 28px; border-radius: 22px; }
+    .contact-card h3 { font-size: 1.55rem; margin-top: 0; }
+    .contact-card p { margin-bottom: 8px; }
+    footer { padding: 28px 0; background: #241914; color: #e9d9ce; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: .9rem; }
+    .footer-row a { color: #fff; }
+    .whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 15; background: #218c5a; color: white; border-radius: 999px; padding: 14px 18px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-weight: 700; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    body.dark { --cream: #241d19; --paper: #181310; --ink: #f8eee5; --muted: #c2afa2; --line: #40322a; background: var(--paper); }
+    body.dark header { background: rgba(24,19,16,.94); }
+    body.dark .feature, body.dark .product, body.dark .floating-note { background: #241d19; color: var(--ink); }
+    body.dark .menu-section { background: #211914; }
+    body.dark .icon-btn, body.dark .menu-btn { color: var(--ink); }
+    @media (max-width: 820px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px 4%; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .hero { padding-top: 45px; }
+      .hero-grid, .about-grid, .visit-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-image { height: 360px; }
+      .floating-note { left: 12px; }
+      .features, .cards { grid-template-columns: 1fr 1fr; }
+      .about-image { height: 340px; }
+    }
+    @media (max-width: 540px) {
+      .logo { font-size: 1.25rem; }
+      .nav { min-height: 68px; }
+      .nav-links { top: 68px; }
+      .nav-actions { gap: 6px; }
+      .icon-btn, .menu-btn { padding: 9px 11px; }
+      .hero-grid { gap: 28px; }
+      .hero-image { height: 300px; }
+      section { padding: 64px 0; }
+      .features, .cards { grid-template-columns: 1fr; }
+      .product img { height: 235px; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 150px 150px 150px; }
+      .gallery img:first-child { grid-row: auto; }
+      .gallery img:last-child { grid-column: span 2; }
+      .whatsapp { right: 12px; bottom: 12px; padding: 12px 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+  <div class="top-note">Freshly baked every morning · Made with love</div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="Crumb and Bloom home">Crumb <span>&</span> Bloom</a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#specials">Our Bakes</a><a href="#about">Our Story</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+        <a class="btn" href="#contact">Visit us</a>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">A little joy in every bite</div>
+          <h1>Fresh bakes,<br><em>made with care.</em></h1>
+          <p>From buttery croissants to celebration cakes, every treat is made with thoughtful ingredients and a whole lot of heart.</p>
+          <div class="hero-buttons">
+            <a class="btn" href="#specials">Explore our bakes <span aria-hidden="true">→</span></a>
+            <a class="btn secondary" href="#about">Our story</a>
+          </div>
+        </div>
+        <div class="hero-image-wrap reveal">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85" alt="Fresh bakery pastries on a table" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=85'">
+          <div class="floating-note"><strong>Baked fresh daily</strong>Small batches, warm ovens, happy hearts.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">The Crumb & Bloom promise</div><h2>Simple ingredients.<br>Extraordinary little moments.</h2><p>Good baking should feel like home — comforting, generous and made just for you.</p></div>
+        <div class="features">
+          <article class="feature reveal"><div class="feature-icon">🌾</div><h3>Thoughtful ingredients</h3><p>We focus on quality ingredients and familiar flavours in every batch.</p></article>
+          <article class="feature reveal"><div class="feature-icon">🥐</div><h3>Made fresh</h3><p>Our bakes are prepared in small batches for freshness and flavour.</p></article>
+          <article class="feature reveal"><div class="feature-icon">🎁</div><h3>Made to celebrate</h3><p>From everyday treats to special cakes, there's something for every occasion.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="specials">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Customer favourites</div><h2>Fresh from our oven</h2><p>A few favourites from our imagined bakery menu. Ask us about today's selection.</p></div>
+        <div class="cards">
+          <article class="product reveal"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Golden croissants" loading="lazy"><div class="product-content"><div class="product-top"><h3>Butter Croissants</h3><span class="price">₹90</span></div><p>Flaky, golden layers with a soft buttery centre.</p></div></article>
+          <article class="product reveal"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Chocolate celebration cake" loading="lazy"><div class="product-content"><div class="product-top"><h3>Celebration Cake</h3><span class="price">From ₹650</span></div><p>A chocolate-rich centre, finished for your special day.</p></div></article>
+          <article class="product reveal"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=900&q=85" alt="Freshly baked cupcakes" loading="lazy"><div class="product-content"><div class="product-top"><h3>Sweet Cupcakes</h3><span class="price">₹75</span></div><p>Soft, cheerful cupcakes with a swirl of creamy frosting.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <img class="about-image reveal" src="https://images.unsplash.com/photo-1556217477-d3258a1e7a06?auto=format&fit=crop&w=1000&q=85" alt="Baker preparing fresh dough" loading="lazy">
+        <div class="about-copy reveal"><div class="eyebrow">A little about us</div><h2>Our story begins with a warm oven.</h2><p>Crumb & Bloom is a neighbourhood bakery concept built around the simple happiness of sharing something delicious. We believe the best treats are made with care, served with a smile and enjoyed together.</p><p>Whether you're picking up a morning pastry or ordering a cake for someone special, we hope every visit gives you a reason to slow down and savour the moment.</p><div class="ticks"><span>Small-batch baking</span><span>Comforting, familiar flavours</span><span>Thoughtful treats for every occasion</span></div><a class="btn" href="#contact">Come say hello</a></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="menu-section">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">A taste of our kitchen</div><h2>Made to look lovely.<br>Made to taste even better.</h2><p>Take a peek at the kind of goodness coming out of our oven.</p></div>
+        <div class="gallery reveal">
+          <img src="https://images.unsplash.com/photo-1559622214-f8a9850965bb?auto=format&fit=crop&w=900&q=85" alt="Bakery bread assortment" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=85" alt="Sweet bakery pastries" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=85" alt="Baking ingredients" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=1000&q=85" alt="Freshly prepared dessert" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="contact">
+      <div class="container visit-grid">
+        <div class="reveal"><div class="eyebrow" style="color:#f3c9ad">Come visit</div><h2>Let's make your day a little sweeter.</h2><p>Drop by for a fresh pastry, place a celebration order or simply say hello. We'd love to see you.</p><div class="contact-list">
+          <span>📍 [Add business address], [Your City]</span>
+          <a href="tel:+919999999999">☎ [Replace with business phone]</a>
+          <a href="mailto:hello@example.com">✉ hello@example.com</a>
+          <span>🕒 Mon–Sat: 9:00 AM – 7:00 PM</span>
+        </div><a class="btn" href="mailto:hello@example.com?subject=Bakery%20enquiry">Send an enquiry</a></div>
+        <div class="contact-card reveal"><h3>Planning something special?</h3><p>Tell us what you're celebrating and we'll help you find a sweet centrepiece.</p><p><strong>Custom cakes · Dessert boxes · Everyday treats</strong></p><p style="font-size:.88rem">Please replace the demo contact details before publishing this website for a real business.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><a class="logo" href="#home">Crumb <span>&</span> Bloom</a><span>© <span id="year"></span> Crumb & Bloom. Made with care.</span><span>Website demo by <strong>[Your Name]</strong></span></div></footer>
+  <a class="whatsapp" href="https://wa.me/919999999999?text=Hello%20Crumb%20%26%20Bloom" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">WhatsApp ↗</a>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(opened));
+      menuToggle.setAttribute('aria-label', opened ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = opened ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const dark = document.body.classList.contains('dark');
+      document.getElementById('themeToggle').textContent = dark ? '☀' : '☾';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#181310' : '#fff8ef';
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
